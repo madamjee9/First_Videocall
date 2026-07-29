@@ -1,0 +1,1947 @@
+/*==================================================
+    GOOGLE RESET
+==================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    font-family:'Poppins',sans-serif;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#f8d7e8;
+
+}
+
+
+/*==================================================
+    ANIMATED BACKGROUND
+==================================================*/
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ffdce8 0%,
+    #ffeff6 40%,
+    #fff9fc 100%
+    );
+
+    overflow:hidden;
+
+    z-index:-2;
+
+}
+
+/* floating circles */
+
+.background::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:650px;
+    height:650px;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,120,170,.35),
+    transparent 70%);
+
+    top:-220px;
+    left:-180px;
+
+    animation:float1 18s infinite alternate;
+
+}
+
+.background::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:600px;
+    height:600px;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,180,210,.30),
+    transparent 70%);
+
+    bottom:-220px;
+    right:-180px;
+
+    animation:float2 20s infinite alternate;
+
+}
+
+@keyframes float1{
+
+    from{
+
+        transform:
+        translate(0,0)
+        scale(1);
+
+    }
+
+    to{
+
+        transform:
+        translate(100px,60px)
+        scale(1.2);
+
+    }
+
+}
+
+@keyframes float2{
+
+    from{
+
+        transform:
+        translate(0,0)
+        scale(1);
+
+    }
+
+    to{
+
+        transform:
+        translate(-120px,-60px)
+        scale(1.15);
+
+    }
+
+}
+
+
+/*==================================================
+    LOADER
+==================================================*/
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:25px;
+
+    background:
+
+    linear-gradient(
+    145deg,
+    #ffe9f2,
+    #fff8fc);
+
+    z-index:99999;
+
+}
+
+.loader-heart{
+
+    font-size:80px;
+
+    animation:
+
+    beat 1s infinite;
+
+}
+
+#loader h2{
+
+    color:#ff2f7a;
+
+    font-size:24px;
+
+    font-weight:600;
+
+}
+
+@keyframes beat{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    30%{
+
+        transform:scale(1.25);
+
+    }
+
+    60%{
+
+        transform:scale(.95);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+/*==================================================
+    APP
+==================================================*/
+
+#app{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.hidden{
+
+    display:none !important;
+
+}
+
+
+/*==================================================
+    PHONE
+==================================================*/
+
+.phone{
+
+    position:relative;
+
+    width:380px;
+
+    height:790px;
+
+    background:
+
+    linear-gradient(
+    180deg,
+    #ffffff,
+    #fafafa);
+
+    border-radius:48px;
+
+    border:10px solid #121212;
+
+    overflow:hidden;
+
+    box-shadow:
+
+    0 45px 90px rgba(0,0,0,.28),
+
+    0 0 0 3px rgba(255,255,255,.35);
+
+}
+
+
+/* side shine */
+
+.phone::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-80px;
+
+    width:120px;
+
+    height:100%;
+
+    background:
+
+    linear-gradient(
+
+    90deg,
+
+    transparent,
+
+    rgba(255,255,255,.6),
+
+    transparent);
+
+    transform:skewX(-18deg);
+
+}
+
+
+/*==================================================
+    DYNAMIC ISLAND
+==================================================*/
+
+.dynamic-island{
+
+    position:absolute;
+
+    top:12px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:135px;
+
+    height:34px;
+
+    background:#000;
+
+    border-radius:25px;
+
+    z-index:200;
+
+    box-shadow:
+
+    inset 0 2px 3px rgba(255,255,255,.08);
+
+}
+
+.dynamic-island::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:12px;
+
+    height:12px;
+
+    background:#1c1c1c;
+
+    border-radius:50%;
+
+    right:14px;
+
+    top:11px;
+
+}
+
+
+/*==================================================
+    STATUS BAR
+==================================================*/
+
+.status-bar{
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    padding:
+
+    18px 28px 0;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    z-index:150;
+
+    color:#222;
+
+}
+
+.status-bar span{
+
+    font-size:15px;
+
+    font-weight:600;
+
+}
+
+.status-icons{
+
+    display:flex;
+
+    gap:10px;
+
+    font-size:15px;
+
+}
+
+.status-icons i{
+
+    color:#222;
+
+}
+
+
+/*==================================================
+    SCREEN
+==================================================*/
+
+.screen{
+
+    position:absolute;
+
+    inset:0;
+
+    display:none;
+
+}
+
+.screen.active{
+
+    display:flex;
+
+}
+
+
+/*==================================================
+    MOBILE
+==================================================*/
+
+@media(max-width:430px){
+
+    .phone{
+
+        width:100vw;
+
+        height:100vh;
+
+        border:none;
+
+        border-radius:0;
+
+    }
+
+}
+
+/*==================================================
+        INCOMING CALL SCREEN
+==================================================*/
+
+#incomingScreen{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:40px 25px;
+
+    background:
+    linear-gradient(
+    180deg,
+    #fff,
+    #fff8fb
+    );
+
+}
+
+/*==================================================
+        PROFILE AREA
+==================================================*/
+
+.profile{
+
+    position:relative;
+
+    width:180px;
+    height:180px;
+
+    border-radius:50%;
+
+    overflow:hidden;
+
+    border:7px solid #fff;
+
+    box-shadow:
+    0 15px 35px rgba(255,70,130,.25);
+
+    z-index:5;
+
+}
+
+.profile img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+/*==================================================
+        PULSE RINGS
+==================================================*/
+
+.pulse-ring{
+
+    position:absolute;
+
+    width:200px;
+    height:200px;
+
+    border-radius:50%;
+
+    border:3px solid rgba(255,70,130,.25);
+
+    animation:ring1 2.5s infinite;
+
+}
+
+.pulse-ring::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-15px;
+
+    border-radius:50%;
+
+    border:2px solid rgba(255,70,130,.15);
+
+    animation:ring2 2.5s infinite;
+
+}
+
+@keyframes ring1{
+
+    0%{
+
+        transform:scale(.8);
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:scale(1.45);
+        opacity:0;
+
+    }
+
+}
+
+@keyframes ring2{
+
+    0%{
+
+        transform:scale(.9);
+        opacity:.8;
+
+    }
+
+    100%{
+
+        transform:scale(1.6);
+        opacity:0;
+
+    }
+
+}
+
+/*==================================================
+        VIDEO ICON
+==================================================*/
+
+.video-icon{
+
+    margin-top:35px;
+
+    width:72px;
+    height:72px;
+
+    border-radius:50%;
+
+    background:#ffe4ef;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:#ff3c87;
+
+    font-size:28px;
+
+    box-shadow:
+    0 10px 20px rgba(255,70,130,.20);
+
+}
+
+/*==================================================
+        TEXT
+==================================================*/
+
+.incoming{
+
+    margin-top:30px;
+
+    font-size:18px;
+
+    color:#888;
+
+    letter-spacing:1px;
+
+}
+
+#incomingScreen h1{
+
+    margin-top:12px;
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:#ff2e7a;
+
+}
+
+.calling{
+
+    margin-top:18px;
+
+    color:#666;
+
+    font-size:20px;
+
+    animation:fadeText 1.4s infinite;
+
+}
+
+.timer{
+
+    margin-top:10px;
+
+    font-size:18px;
+
+    color:#b3b3b3;
+
+    letter-spacing:2px;
+
+}
+
+@keyframes fadeText{
+
+    0%{opacity:1;}
+
+    50%{opacity:.4;}
+
+    100%{opacity:1;}
+
+}
+
+/*==================================================
+        BUTTONS
+==================================================*/
+
+.call-buttons{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:space-evenly;
+
+    margin-top:70px;
+
+}
+
+.btn-box{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.btn-box span{
+
+    color:#666;
+
+    font-size:15px;
+
+}
+
+/*==================================================
+        BUTTON BASE
+==================================================*/
+
+.call-buttons button{
+
+    width:82px;
+    height:82px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:30px;
+
+    transition:.25s;
+
+}
+
+/*==================================================
+        DECLINE
+==================================================*/
+
+.decline{
+
+    background:#ff3b30;
+
+    box-shadow:
+    0 12px 30px rgba(255,59,48,.35);
+
+}
+
+.decline:hover{
+
+    transform:scale(1.08);
+
+}
+
+/*==================================================
+        ACCEPT
+==================================================*/
+
+.accept{
+
+    background:#25D366;
+
+    box-shadow:
+    0 12px 30px rgba(37,211,102,.35);
+
+    animation:acceptGlow 2s infinite;
+
+}
+
+.accept:hover{
+
+    transform:scale(1.08);
+
+}
+
+@keyframes acceptGlow{
+
+    0%{
+
+        box-shadow:
+        0 0 0 rgba(37,211,102,.2);
+
+    }
+
+    50%{
+
+        box-shadow:
+        0 0 30px rgba(37,211,102,.55);
+
+    }
+
+    100%{
+
+        box-shadow:
+        0 0 0 rgba(37,211,102,.2);
+
+    }
+
+}
+
+/*==================================================
+        BUTTON CLICK
+==================================================*/
+
+.call-buttons button:active{
+
+    transform:scale(.92);
+
+}
+
+/*==================================================
+        SHAKE ANIMATION
+==================================================*/
+
+.shake{
+
+    animation:shake .4s;
+
+}
+
+@keyframes shake{
+
+    0%{
+
+        transform:translateX(0);
+
+    }
+
+    20%{
+
+        transform:translateX(-6px);
+
+    }
+
+    40%{
+
+        transform:translateX(6px);
+
+    }
+
+    60%{
+
+        transform:translateX(-6px);
+
+    }
+
+    80%{
+
+        transform:translateX(6px);
+
+    }
+
+    100%{
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/*==================================================
+        PHONE VIBRATION
+==================================================*/
+
+.phone.vibrate{
+
+    animation:vibrate .25s linear;
+
+}
+
+@keyframes vibrate{
+
+    0%{
+
+        transform:translateX(0);
+
+    }
+
+    25%{
+
+        transform:translateX(-2px);
+
+    }
+
+    50%{
+
+        transform:translateX(2px);
+
+    }
+
+    75%{
+
+        transform:translateX(-2px);
+
+    }
+
+    100%{
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/*==================================================
+        RESPONSIVE
+==================================================*/
+
+@media(max-width:430px){
+
+    .profile{
+
+        width:160px;
+        height:160px;
+
+    }
+
+    .pulse-ring{
+
+        width:180px;
+        height:180px;
+
+    }
+
+    #incomingScreen h1{
+
+        font-size:30px;
+
+    }
+
+    .call-buttons{
+
+        margin-top:60px;
+
+    }
+
+}
+
+/*==================================================
+        CONNECTING SCREEN
+==================================================*/
+
+#connectingScreen{
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    background:
+    linear-gradient(
+        180deg,
+        #fff,
+        #fff7fb
+    );
+
+}
+
+.loader-circle{
+
+    width:85px;
+    height:85px;
+
+    border-radius:50%;
+
+    border:8px solid #ffe2ee;
+
+    border-top-color:#ff3f86;
+
+    animation:loaderRotate 1s linear infinite;
+
+}
+
+@keyframes loaderRotate{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+#connectingScreen h2{
+
+    margin-top:35px;
+
+    color:#ff2d79;
+
+    font-size:30px;
+
+}
+
+#connectingScreen p{
+
+    margin-top:18px;
+
+    width:80%;
+
+    color:#777;
+
+    line-height:30px;
+
+    font-size:17px;
+
+}
+
+/*==================================================
+        LOADING DOTS
+==================================================*/
+
+.dots{
+
+    margin-top:40px;
+
+    display:flex;
+
+    gap:12px;
+
+}
+
+.dots span{
+
+    width:12px;
+    height:12px;
+
+    border-radius:50%;
+
+    background:#ff4c92;
+
+    animation:dotJump 1.2s infinite;
+
+}
+
+.dots span:nth-child(2){
+
+    animation-delay:.2s;
+
+}
+
+.dots span:nth-child(3){
+
+    animation-delay:.4s;
+
+}
+
+@keyframes dotJump{
+
+    0%{
+
+        transform:translateY(0);
+
+        opacity:.5;
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+        opacity:.5;
+
+    }
+
+}
+
+
+/*==================================================
+        VIDEO MEMORY SCREEN
+==================================================*/
+
+#videoScreen{
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    background:#000;
+
+}
+
+/*==================================================
+        MEMORY PHOTO
+==================================================*/
+
+.memory-photo{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    animation:kenBurns 18s ease-in-out infinite alternate;
+
+}
+
+@keyframes kenBurns{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.15);
+
+    }
+
+}
+
+/*==================================================
+        DARK OVERLAY
+==================================================*/
+
+.overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+
+    to top,
+
+    rgba(0,0,0,.25),
+
+    rgba(0,0,0,.08),
+
+    rgba(0,0,0,.00)
+
+    );
+
+    /* backdrop-filter:blur(3px); */
+
+}
+
+/*==================================================
+        GLASS MESSAGE CARD
+==================================================*/
+
+.message-card{
+
+
+    opacity:0;
+
+    transform:translateY(60px);
+
+    transition:all .8s ease;
+
+
+    position:absolute;
+
+    left:20px;
+
+    right:20px;
+
+    bottom:120px;
+
+    padding:22px;
+
+    border-radius:24px;
+
+    background:
+
+    rgba(255,255,255,.16);
+
+    backdrop-filter:blur(18px);
+
+    border:
+
+    1px solid rgba(255,255,255,.25);
+
+    box-shadow:
+
+    0 20px 50px rgba(0,0,0,.25);
+
+    color:white;
+
+    z-index:5;
+
+}
+
+.message-card h2{
+
+    font-size:26px;
+
+    font-weight:600;
+
+}
+
+.message-card p{
+
+    margin-top:18px;
+
+    line-height:30px;
+
+    font-size:16px;
+
+    color:white;
+
+    min-height:180px;
+
+    white-space:pre-line;
+
+}
+
+/*==================================================
+        CONTINUE BUTTON
+==================================================*/
+
+.continue{
+
+    .continue{
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transform:translateX(-50%) translateY(30px);
+
+    transition:all .8s ease;
+
+    }
+
+
+
+
+    position:absolute;
+
+    bottom:35px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    padding:
+
+    16px 38px;
+
+    border-radius:50px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:
+
+    linear-gradient(
+
+    135deg,
+
+    #ff3f86,
+
+    #ff7aa8
+
+    );
+
+    box-shadow:
+
+    0 12px 30px rgba(255,63,134,.35);
+
+    transition:.3s;
+
+    z-index:10;
+
+}
+
+.continue:hover{
+
+    transform:
+
+    translateX(-50%)
+
+    scale(1.05);
+
+}
+
+.continue:active{
+
+    transform:
+
+    translateX(-50%)
+
+    scale(.95);
+
+}
+
+/*==================================================
+        FADE ANIMATION
+==================================================*/
+
+.fade-in{
+
+    animation:fadeIn 1s forwards;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==================================================
+        RESPONSIVE
+==================================================*/
+
+@media(max-width:430px){
+
+    .message-card{
+
+        left:15px;
+
+        right:15px;
+
+        bottom:110px;
+
+        padding:18px;
+
+    }
+
+    .message-card h2{
+
+        font-size:22px;
+
+    }
+
+    .message-card p{
+
+        font-size:15px;
+
+        line-height:28px;
+
+        min-height:160px;
+
+    }
+
+    .continue{
+
+        width:82%;
+
+        font-size:17px;
+
+    }
+
+}
+
+/*==================================================
+        FINAL BIRTHDAY SCREEN
+==================================================*/
+
+#finalScreen{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:35px;
+
+    background:
+    linear-gradient(
+    180deg,
+    #fff0f6,
+    #ffe2ec,
+    #ffd7e7
+    );
+
+    overflow:hidden;
+
+}
+
+#finalScreen h1{
+
+    font-size:48px;
+
+    color:#ff2e7a;
+
+    font-weight:700;
+
+    animation:titlePop 1s ease;
+
+}
+
+#finalScreen h2{
+
+    margin-top:10px;
+
+    font-size:34px;
+
+    color:#ff5a9d;
+
+    font-weight:600;
+
+}
+
+.cake{
+
+    margin:35px 0;
+
+    font-size:95px;
+
+    animation:cakeBounce 2s infinite;
+
+}
+
+#finalScreen p{
+
+    max-width:320px;
+
+    font-size:18px;
+
+    line-height:34px;
+
+    color:#555;
+
+}
+
+/*==================================================
+        FLOATING HEARTS
+==================================================*/
+
+#hearts{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:999;
+
+}
+
+.heart{
+
+    position:absolute;
+
+    bottom:-50px;
+
+    color:#ff4d8d;
+
+    animation:floatHeart linear forwards;
+
+    opacity:.85;
+
+}
+
+@keyframes floatHeart{
+
+    from{
+
+        transform:
+        translateY(0)
+        scale(.8);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+        translateY(-120vh)
+        scale(1.5);
+
+        opacity:0;
+
+    }
+
+}
+
+/*==================================================
+        CONFETTI
+==================================================*/
+
+#confetti{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    pointer-events:none;
+
+    z-index:998;
+
+}
+
+/*==================================================
+        SPARKLES
+==================================================*/
+
+.sparkle{
+
+    position:absolute;
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+
+    0 0 15px white;
+
+    animation:sparkle 2s infinite;
+
+}
+
+@keyframes sparkle{
+
+    0%{
+
+        transform:scale(0);
+
+        opacity:0;
+
+    }
+
+    50%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:scale(0);
+
+        opacity:0;
+
+    }
+
+}
+
+/*==================================================
+        SCREEN TRANSITION
+==================================================*/
+
+.screen{
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:
+
+    opacity .8s ease,
+
+    visibility .8s ease;
+
+}
+
+.screen.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+/*==================================================
+        FADE + ZOOM
+==================================================*/
+
+.zoomIn{
+
+    animation:zoomIn .8s ease;
+
+}
+
+@keyframes zoomIn{
+
+    from{
+
+        transform:scale(.9);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+/*==================================================
+        TITLE POP
+==================================================*/
+
+@keyframes titlePop{
+
+    0%{
+
+        transform:scale(.5);
+
+        opacity:0;
+
+    }
+
+    70%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+/*==================================================
+        CAKE BOUNCE
+==================================================*/
+
+@keyframes cakeBounce{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-15px);
+
+    }
+
+}
+
+/*==================================================
+        BUTTON RIPPLE
+==================================================*/
+
+.call-buttons button,
+.continue{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.call-buttons button::after,
+.continue::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:10px;
+
+    height:10px;
+
+    background:rgba(255,255,255,.5);
+
+    border-radius:50%;
+
+    transform:scale(0);
+
+    opacity:0;
+
+}
+
+.call-buttons button:active::after,
+.continue:active::after{
+
+    animation:ripple .5s ease;
+
+}
+
+@keyframes ripple{
+
+    from{
+
+        transform:scale(0);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:scale(18);
+
+        opacity:0;
+
+    }
+
+}
+
+/*==================================================
+        SCROLLBAR
+==================================================*/
+
+::-webkit-scrollbar{
+
+    width:0;
+
+}
+
+/*==================================================
+        MOBILE
+==================================================*/
+
+@media(max-width:430px){
+
+    #finalScreen h1{
+
+        font-size:38px;
+
+    }
+
+    #finalScreen h2{
+
+        font-size:28px;
+
+    }
+
+    .cake{
+
+        font-size:75px;
+
+    }
+
+    #finalScreen p{
+
+        font-size:16px;
+
+        line-height:30px;
+
+    }
+
+}
+
+/*==================================================
+        LANDSCAPE MOBILE
+==================================================*/
+
+@media(max-height:700px){
+
+    .profile{
+
+        width:140px;
+
+        height:140px;
+
+    }
+
+    .call-buttons{
+
+        margin-top:45px;
+
+    }
+
+    .message-card{
+
+        bottom:90px;
+
+    }
+
+}
+
+/*=========================================
+        START SCREEN
+=========================================*/
+
+#startScreen{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(
+    135deg,
+    #ffe5ef,
+    #fff8fc);
+
+    z-index:999999;
+
+}
+
+.start-card{
+
+    width:90%;
+    max-width:360px;
+
+    padding:40px 30px;
+
+    border-radius:30px;
+
+    text-align:center;
+
+    background:white;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.15);
+
+}
+
+.gift{
+
+    font-size:80px;
+
+    animation:bounce 2s infinite;
+
+}
+
+.start-card h1{
+
+    margin:20px 0 10px;
+
+    color:#ff2e7a;
+
+}
+
+.start-card p{
+
+    color:#666;
+
+    line-height:28px;
+
+}
+
+#startBtn{
+
+    margin-top:30px;
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#ff2e7a;
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+#startBtn:hover{
+
+    transform:scale(1.04);
+
+}
+
+@keyframes bounce{
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+}

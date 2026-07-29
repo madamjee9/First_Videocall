@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>The First Call ❤️</title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ================= START SCREEN ================= -->
+
+<div id="startScreen">
+
+    <div class="start-card">
+
+        <div class="gift">🎁</div>
+
+        <h1>A Little Surprise</h1>
+
+        <p>
+            Tap below and enjoy a beautiful memory.
+        </p>
+
+        <button id="startBtn">
+
+            ❤️ Tap to Start ❤️
+
+        </button>
+
+    </div>
+
+</div>
+
+    <!-- ===================== LOADER ====================== -->
+
+    <div id="loader">
+
+        <div class="loader-heart">
+
+            ❤️
+
+        </div>
+
+        <h2>
+
+            Preparing A Beautiful Memory...
+
+        </h2>
+
+    </div>
+
+
+
+    <!-- ===================== APP ====================== -->
+
+    <div id="app" class="hidden">
+
+
+
+        <!-- BACKGROUND -->
+
+        <div class="background"></div>
+
+
+
+        <!-- PHONE -->
+
+        <div class="phone">
+
+
+
+            <!-- Dynamic Island -->
+
+            <div class="dynamic-island"></div>
+
+
+
+            <!-- Status Bar -->
+
+            <div class="status-bar">
+
+                <span id="time">
+
+                    10:30
+
+                </span>
+
+                <div class="status-icons">
+
+                    <i class="fa-solid fa-signal"></i>
+
+                    <i class="fa-solid fa-wifi"></i>
+
+                    <i class="fa-solid fa-battery-full"></i>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+
+            <!-- INCOMING CALL SCREEN -->
+
+            <!-- ================================================= -->
+
+            <section id="incomingScreen" class="screen active">
+
+
+
+                <div class="pulse-ring"></div>
+
+
+
+                <div class="profile">
+
+                    <img
+                        src="assets/profile.jpg"
+                        alt="Profile">
+
+                </div>
+
+
+
+                <div class="video-icon">
+
+                    <i class="fa-solid fa-video"></i>
+
+                </div>
+
+
+
+                <p class="incoming">
+
+                    Incoming Video Call
+
+                </p>
+
+
+                <h1>
+
+                    Madam Jee ❤️
+
+                </h1>
+
+
+                <p class="calling">
+
+                    Calling...
+
+                </p>
+
+
+
+                <div class="timer">
+
+                    00:00
+
+                </div>
+
+
+
+                <div class="call-buttons">
+
+                    <div class="btn-box">
+
+                        <button
+                            id="declineBtn"
+                            class="decline">
+
+                            <i class="fa-solid fa-phone-slash"></i>
+
+                        </button>
+
+                        <span>Decline</span>
+
+                    </div>
+
+
+
+                    <div class="btn-box">
+
+                        <button
+                            id="acceptBtn"
+                            class="accept">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                        </button>
+
+                        <span>Accept</span>
+
+                    </div>
+
+                </div>
+
+
+
+            </section>
+
+
+            <!-- ================================================= -->
+
+            <!-- CONNECTING -->
+
+            <!-- ================================================= -->
+
+
+            <section id="connectingScreen"
+
+                class="screen">
+
+
+                <div class="loader-circle"></div>
+
+
+                <h2>
+
+                    Connecting...
+
+                </h2>
+
+
+                <p>
+
+                    Waiting for the most beautiful smile ❤️
+
+                </p>
+
+                <div class="dots">
+
+                    <span></span>
+
+                    <span></span>
+
+                    <span></span>
+
+                </div>
+
+
+
+            </section>
+
+
+            <!-- ================================================= -->
+
+            <!-- VIDEO CONNECTED -->
+
+            <!-- ================================================= -->
+
+
+
+            <section id="videoScreen"
+
+                class="screen">
+
+
+
+                <img
+
+                    src="assets/first-call.png"
+
+                    class="memory-photo"
+
+                    alt="">
+
+
+
+                <div class="overlay"></div>
+
+
+
+                <div class="message-card">
+
+
+
+                    <h2>
+
+                        The First Video Call ❤️
+
+                    </h2>
+
+
+
+                    <p id="typingText">
+
+                    </p>
+
+
+
+                </div>
+
+
+
+                <button
+
+                    id="continueBtn"
+
+                    class="continue">
+
+                    Continue ❤️
+
+                </button>
+
+
+
+            </section>
+
+
+
+            <!-- ================================================= -->
+
+            <!-- FINAL SCREEN -->
+
+            <!-- ================================================= -->
+
+
+
+            <section
+
+                id="finalScreen"
+
+                class="screen">
+
+
+
+                <h1>
+
+                    Happy Birthday
+
+                </h1>
+
+
+
+                <h2>
+
+                    Madam Jee ❤️
+
+                </h2>
+
+
+
+                <div class="cake">
+
+                    🎂
+
+                </div>
+
+
+
+                <p>
+
+                    Thank you for answering that first call...
+
+                    and for becoming one of the most beautiful
+
+                    memories of my life.
+
+                </p>
+
+
+
+            </section>
+
+
+
+        </div>
+
+
+
+        <!-- Floating Hearts -->
+
+        <div id="hearts"></div>
+
+
+
+        <!-- Confetti -->
+
+        <canvas id="confetti"></canvas>
+
+
+
+        <!-- Audio -->
+
+        <audio
+
+            id="ringtone"
+
+            src="assets/ringtone.mp3">
+
+        </audio>
+
+
+
+        <audio
+
+            id="bgMusic"
+
+            src="assets/piano.mp3"
+
+            loop>
+
+        </audio>
+
+
+
+    </div>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
